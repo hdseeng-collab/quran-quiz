@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quranic Quiz - اردو</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="STYLE.CSS" rel="stylesheet">
+
+  <style>
+    /* Custom styling */
+    :root{ --brand:#b30000; --accent:#111; }
+    body{background: linear-gradient(180deg,#fff 0%, #f8f9fa 100%); color:var(--accent); font-family: 'Segoe UI', Tahoma, sans-serif}
+    .card{border-radius:16px; box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+    .brand{color:var(--brand)}
+    .option-btn{ text-align:left; white-space:normal; }
+    .nav-stage .nav-link{ color:var(--brand); font-weight:600 }
+    .result-box{border:2px dashed var(--brand); padding:18px; border-radius:12px}
+    footer{font-size:0.9rem; opacity:0.9}
+    /* Urdu support */
+    .urdu{direction:rtl; font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', Arial, sans-serif}
+    @media (max-width:575px){ .container{padding:12px} }
+  </style>
+</head>
+<body>
+
+<div class="container py-4">
+  <header class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h2 class="mb-0 brand">Quranic Quiz</h2>
+      <div class="text-muted">Simple, beautiful quiz — سوالات اردو میں</div>
+    </div>
+    <div class="text-end">
+      <small class="text-muted">Developer: Wahaj ur Rehman<br>HAFIZ: HAFIZ KHURRAM KHAN</small>
+    </div>
+  </header>
+
+  <div class="card p-3 mb-3">
+    <nav>
+      <div class="nav nav-pills nav-stage mb-3" id="stageTabs" role="tablist">
+        <button class="nav-link active" data-stage="beginner">Beginner (ابتدائی)</button>
+        <button class="nav-link" data-stage="intermediate">Intermediate (درمیانہ)</button>
+        <button class="nav-link" data-stage="advanced">Advanced (اعلیٰ)</button>
+      </div>
+    </nav>
+
+    <div id="quizArea">
+      <!-- Quiz will be injected here -->
+    </div>
+
+    <div class="mt-3 d-flex justify-content-between align-items-center">
+      <div>
+        <button id="prevBtn" class="btn btn-outline-secondary" disabled>Previous</button>
+        <button id="nextBtn" class="btn btn-primary">Next</button>
+      </div>
+      <div class="text-end">
+        <div class="small text-muted">Question <span id="qIndex">0</span> / <span id="qTotal">0</span></div>
+        <div class="progress" style="width:220px">
+          <div id="qProgress" class="progress-bar" role="progressbar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultSection" class="card p-3 d-none">
+    <h4 class="brand">نتیجہ (Result)</h4>
+    <div class="result-box my-3">
+      <p class="mb-1">آپ کے نمبرز: <strong id="scoreText">0</strong> / <span id="maxText">0</span></p>
+      <p id="resultMsg"></p>
+    </div>
+    <div class="d-flex gap-2">
+      <button id="retryBtn" class="btn btn-outline-primary">Retry</button>
+      <button id="shareBtn" class="btn btn-primary">Copy Share Link</button>
+    </div>
+  </div>
+
+
+  <footer class="text-center mt-4">
+  <div>Made with Bootstrap, jQuery & CSS</div>
+  <div class="glow-text">
+    Developer: <strong>Wahaj ur Rehman</strong> — HAFIZ: <strong>HAFIZ KHURRAM KHAN</strong>
+  </div>
+</footer>
+
+
+<!-- jQuery + Bootstrap JS -->
+ <script src="scripr.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Quiz data: each stage has 5 questions. Questions in Urdu. Options in Urdu. answer = index of correct option (0-based)
+const QUIZ = {
+  beginner: [
+    {q: 'قرآن پاک کتنے پاروں پر مشتمل ہے؟', opts: ['30 پارے','20 پارے','15 پارے','10 پارے'], answer:0},
+    {q: 'سورہ فاتحہ کتنا آیت ہے؟', opts: ['7 آیات','5 آیات','10 آیات','3 آیات'], answer:0},
+    {q: 'اولین وحی کس پیغمبر پر نازل ہوئی؟', opts: ['حضرت محمد ﷺ','حضرت عیسیؑ','حضرت موسیٰؑ','حضرت ابراہیمؑ'], answer:0},
+    {q: 'رحمن والا لقب کس سورہ کا نام ہے؟', opts: ['سورہ الرحمن','سورہ الفلق','سورہ ناس','سورہ یٰسین'], answer:0},
+    {q: 'قرآن مقدس کی پہلی سورہ کونسی ہے؟', opts: ['الفاتحہ','البقرہ','الکہف','الاخلاص'], answer:0}
+  ],
+  intermediate: [
+    {q: 'سورہ البقرہ کا بنیادی موضوع کونسا ہے؟', opts: ['قانونی ہدایات و ایمان','محبت','تاریخ','کلامِ حکیم'], answer:0},
+    {q: '"آیت الکرسی" قرآن کی کس سورہ میں ہے؟', opts: ['البقرہ','ال عمران','النسا','التوبہ'], answer:0},
+    {q: 'سورہ یٰسین عموماً کس لیے پڑھی جاتی ہے؟', opts: ['مرنے والوں کی مغفرت','روزمرہ دعا','بچوں کے لیے','تجارت کے لیے'], answer:0},
+    {q: 'قرآن مجموعی طور پر کس زبان میں نازل ہوا؟', opts: ['عربی','فارسی','اردو','انگریزی'], answer:0},
+    {q: 'سورہ الفلق اور سورہ الناس کو مجموعی طور پر کیا کہا جاتا ہے؟', opts: ['معوذتین','مفصلات','مختصرات','مسبحات'], answer:0}
+  ],
+  advanced: [
+    {q: 'سورہ البقرہ میں "آیت الکرسی" کا نمبر کیا ہے؟', opts: ['255','256','254','200'], answer:0},
+    {q: 'قرآن میں "بسم اللہ" کتنی بار بطور آیت شامل ہے؟', opts: ['1','113','0','114'], answer:2},
+    {q: 'صحیفہِ مریم میں حضرت عیسیٰ علیہ السلام کا ذکر کس سورہ میں ہے؟', opts: ['سورہ مریم','سورہ آل عمران','سورہ مریمیت','سورہ طٰہ'], answer:0},
+    {q: 'قرآنِ مجید میں کتنی سورہ مستقل طور پر مکی کہلاتی ہیں؟', opts: ['86','20','10','114'], answer:0},
+    {q: 'سورۂ یٰسین کا مقام (سورہ نمبر) کونسا ہے؟', opts: ['36','35','38','40'], answer:0}
+  ]
+};
+
+let state = {stage:'beginner', index:0, answers:[], score:0};
+
+function renderStage(stage){
+  state.stage = stage; state.index=0; state.answers=[]; state.score=0;
+  $('.nav-stage .nav-link').removeClass('active');
+  $('.nav-stage .nav-link[data-stage="'+stage+'"]').addClass('active');
+  $('#resultSection').addClass('d-none');
+  $('#quizArea').removeClass('d-none');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const list = QUIZ[state.stage];
+  const q = list[state.index];
+  $('#qTotal').text(list.length);
+  $('#qIndex').text(state.index+1);
+  $('#qProgress').css('width', ((state.index)/list.length*100)+'%');
+
+  let html = `<div class="urdu p-2">
+      <h5 class="mb-3">${q.q}</h5>
+      <div class="list-group">
+  `;
+  q.opts.forEach((o,i)=>{
+    const chosen = (state.answers[state.index]===i) ? 'active' : '';
+    html += `<button data-idx="${i}" class="list-group-item list-group-item-action option-btn ${chosen}">${o}</button>`;
+  });
+  html += `</div></div>`;
+  $('#quizArea').html(html);
+
+  // disable prev/next accordingly
+  $('#prevBtn').prop('disabled', state.index===0);
+  $('#nextBtn').text(state.index === list.length-1 ? 'Submit' : 'Next');
+}
+
+// select option
+$(document).on('click', '.option-btn', function(){
+  const idx = Number($(this).attr('data-idx'));
+  state.answers[state.index]=idx;
+  // highlight
+  $(this).siblings().removeClass('active');
+  $(this).addClass('active');
+});
+
+$('#nextBtn').on('click', function(){
+  const list = QUIZ[state.stage];
+  // if last question, submit
+  if(state.index === list.length-1){
+    // ensure answered - allow unanswered but notify
+    // calculate score
+    let sc=0; list.forEach((item,i)=>{ if(state.answers[i]===item.answer) sc++; });
+    state.score = sc;
+    showResult();
+    return;
+  }
+  state.index++;
+  renderQuestion();
+});
+
+$('#prevBtn').on('click', function(){ if(state.index>0){ state.index--; renderQuestion(); }});
+
+// stage nav
+$('.nav-stage .nav-link').on('click', function(){ const st = $(this).attr('data-stage'); renderStage(st); });
+
+function showResult(){
+  $('#quizArea').addClass('d-none');
+  $('#resultSection').removeClass('d-none');
+  $('#maxText').text(QUIZ[state.stage].length);
+  $('#scoreText').text(state.score);
+  let msg = '';
+  const pct = Math.round((state.score/QUIZ[state.stage].length)*100);
+  if(pct===100) msg = 'ماشاءاللہ! بہترین کارکردگی۔';
+  else if(pct>=80) msg = 'زبردست! تھوڑی بہت مشق درکار ہے۔';
+  else if(pct>=50) msg = 'اچھی شروعات، مزید پڑھائی کریں۔';
+  else msg = 'مزید محنت کریں — اللہ مدد کرے۔';
+  $('#resultMsg').text(msg);
+}
+
+$('#retryBtn').on('click', function(){ renderStage(state.stage); });
+
+$('#shareBtn').on('click', function(){
+  // generate a simple share string containing stage & score
+  const url = location.href.split('#')[0] + '#/result?stage='+state.stage+'&score='+state.score;
+  navigator.clipboard.writeText(url).then(()=>{
+    alert('Link copied to clipboard:\n'+url);
+  }, ()=>{ alert('Could not copy — please copy manually:\n'+url); });
+});
+
+// on load
+$(function(){ renderStage('beginner'); });
+</script>
+
+</body>
+</html>

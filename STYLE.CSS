@@ -1,0 +1,251 @@
+/* Website ka background */
+body {
+  background: lightgreen;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Gradient text effect */
+.brand {
+  background: linear-gradient(270deg, #ff0000, #000000, #ff0000);
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 8s ease infinite;
+}
+
+/* Gradient move animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glow effect for names */
+.glow {
+  color: #fff;
+  text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 
+               0 0 20px #ff0000, 0 0 40px #ff3333, 
+               0 0 80px #ff6666;
+  font-weight: bold;
+}
+
+/* Card styling */
+.card {
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Quiz option buttons */
+.option-btn {
+  text-align: left;
+  white-space: normal;
+  transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+  background-color: #f1f1f1;
+  transform: scale(1.02);
+}
+
+/* Result box styling */
+.result-box {
+  border: 2px dashed #ff0000;
+  padding: 18px;
+  border-radius: 12px;
+}
+/* Website ka background */
+body {
+  background: lightgreen;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #111;
+}
+
+/* Gradient text effect (sab headings / brand par) */
+.brand, h1, h2, h3, h4, h5, h6 {
+  background: linear-gradient(270deg, #ff0000, #000000, #ff0000);
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s ease infinite;
+}
+
+/* Gradient animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glow effect for Developer & Hafiz names */
+.glow {
+  color: #fff;
+  text-shadow: 
+    0 0 5px #ff0000,
+    0 0 10px #ff0000,
+    0 0 20px #ff0000,
+    0 0 40px #ff3333,
+    0 0 80px #ff6666;
+  font-weight: bold;
+}
+
+/* Card styling */
+.card {
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Quiz option buttons */
+.option-btn {
+  text-align: left;
+  white-space: normal;
+  transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+  background-color: rgba(0,0,0,0.05);
+  transform: scale(1.03);
+}
+
+/* Result box styling */
+.result-box {
+  border: 2px dashed #ff0000;
+  padding: 18px;
+  border-radius: 12px;
+}
+/* Glow effect with multiple colors */
+.glow {
+  color: #fff;
+  font-weight: bold;
+  animation: neonGlow 3s infinite alternate;
+}
+
+@keyframes neonGlow {
+  0% {
+    text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #ff0000,
+                 0 0 40px #ff3333, 0 0 80px #ff6666;
+  }
+  25% {
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 20px #00ff00,
+                 0 0 40px #33ff33, 0 0 80px #66ff66;
+  }
+  50% {
+    text-shadow: 0 0 5px #0000ff, 0 0 10px #0000ff, 0 0 20px #0000ff,
+                 0 0 40px #3333ff, 0 0 80px #6666ff;
+  }
+  75% {
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff,
+                 0 0 40px #ff33ff, 0 0 80px #ff66ff;
+  }
+  100% {
+    text-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00, 0 0 20px #ffff00,
+                 0 0 40px #ffff33, 0 0 80px #ffff66;
+  }
+}
+/* Background green gradient */
+body {
+  background: linear-gradient(135deg, #d4fcd4, #a8e6a3, #7fd47d);
+  background-size: 400% 400%;
+  animation: bgAnimate 12s ease infinite;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #111;
+}
+
+/* Animate background */
+@keyframes bgAnimate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Gradient text effect for headings */
+.brand, h1, h2, h3, h4, h5, h6 {
+  background: linear-gradient(270deg, #006400, #00cc44, #009933);
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 6s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Multiple color glow for your names */
+.glow {
+  color: #fff;
+  font-weight: bold;
+  animation: neonGlow 3s infinite alternate;
+}
+
+@keyframes neonGlow {
+  0% {
+    text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #ff0000,
+                 0 0 40px #ff3333, 0 0 80px #ff6666;
+  }
+  25% {
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 20px #00ff00,
+                 0 0 40px #33ff33, 0 0 80px #66ff66;
+  }
+  50% {
+    text-shadow: 0 0 5px #0000ff, 0 0 10px #0000ff, 0 0 20px #0000ff,
+                 0 0 40px #3333ff, 0 0 80px #6666ff;
+  }
+  75% {
+    text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff,
+                 0 0 40px #ff33ff, 0 0 80px #ff66ff;
+  }
+  100% {
+    text-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00, 0 0 20px #ffff00,
+                 0 0 40px #ffff33, 0 0 80px #ffff66;
+  }
+}
+
+/* Card styling */
+.card {
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  background: #ffffffcc;
+}
+
+/* Quiz option buttons */
+.option-btn {
+  text-align: left;
+  white-space: normal;
+  transition: all 0.3s ease;
+}
+
+.option-btn:hover {
+  background-color: rgba(0, 153, 51, 0.1);
+  transform: scale(1.03);
+}
+
+/* Progress bar in green */
+.progress-bar {
+  background-color: #28a745 !important;
+}
+
+/* Result box styling */
+.result-box {
+  border: 2px dashed #009933;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f0fff0;
+}
+.glow-text strong {
+  font-weight: bold;
+  font-size: 22px;
+  animation: greenGlow 2s infinite alternate;
+}
+
+@keyframes greenGlow {
+  0%   { color: darkgreen; text-shadow: 0 0 10px darkgreen, 0 0 20px darkgreen; }
+  100% { color: rgb(23, 88, 23); text-shadow: 0 0 15px rgb(4, 129, 4), 0 0 30px rgb(0, 155, 0); }
+}
